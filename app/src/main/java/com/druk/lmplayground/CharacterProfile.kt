@@ -1,10 +1,12 @@
 
 package com.druk.lmplayground.conversation
 
-/**
- * Stores the information and instructions for one roleplay character.
- */
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "characters")
 data class CharacterProfile(
+    @PrimaryKey
     val id: String,
     val name: String,
     val description: String = "",
@@ -14,3 +16,4 @@ data class CharacterProfile(
     val imageUri: String? = null,
     val createdAt: Long = System.currentTimeMillis()
 )
+
