@@ -1,5 +1,5 @@
 package com.druk.lmplayground.data
-
+import com.druk.lmplayground.conversation.CharacterProfile
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
@@ -15,9 +15,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         PromptUsage::class,
         FolderEntity::class,
         MemoryNoteEntity::class,
-        BenchmarkResultEntity::class
+        BenchmarkResultEntity::class,
+        CharacterProfile::class
     ],
-    version = 16,
+    version = 17,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -29,7 +30,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun memoryDao(): MemoryDao
 
     abstract fun benchmarkDao(): BenchmarkDao
-
+abstract fun characterDao(): CharacterDao
     companion object {
         @Volatile
         private var INSTANCE: AppDatabase? = null
@@ -275,7 +276,25 @@ abstract class AppDatabase : RoomDatabase() {
         private val MIGRATION_15_16 = object : Migration(15, 16) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE chat_messages ADD COLUMN toolCallsJson TEXT")
-                db.execSQL("ALTER TABLE chat_messages ADD COLUMN variantsJson TEXT")
+                db.execSQL("ALTER TABLE chat_messages ADD COLUMN variantsJson TEXT") private val MIGRATION_16_17 = object : Migration(16, 17) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `characters` (
+                `id` TEXT NOT NULL,
+                `name` TEXT NOT NULL,
+                `description` TEXT NOT NULL,
+                `personality` TEXT NOT NULL,
+                `scenario` TEXT NOT NULL,
+                `systemPrompt` TEXT NOT NULL,
+                `imageUri` TEXT,
+                `createdAt` INTEGER NOT NULL,
+                PRIMARY KEY(`id`)
+            )
+            """.trimIndent()
+        )
+    }
+                }
             }
         }
 
@@ -301,10 +320,5 @@ abstract class AppDatabase : RoomDatabase() {
                         MIGRATION_12_13,
                         MIGRATION_13_14,
                         MIGRATION_14_15,
-                        MIGRATION_15_16
-                    )
-                    .build().also { INSTANCE = it }
-            }
-        }
-    }
-}
+                        MIGRATION_15_16,
+                        MIGRATION_16_17
