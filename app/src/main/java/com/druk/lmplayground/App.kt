@@ -8,6 +8,7 @@ import com.druk.llamacpp.InferenceClient
 import com.druk.llamacpp.LlamaCpp
 import com.druk.lmplayground.data.AppDatabase
 import com.druk.lmplayground.data.BenchmarkRepository
+import com.druk.lmplayground.data.CharacterRepository
 import com.druk.lmplayground.data.ChatRepository
 import com.druk.lmplayground.data.MemoryRepository
 import com.druk.lmplayground.data.SystemPromptRepository
@@ -36,7 +37,8 @@ class App : Application() {
         private set
     lateinit var benchmarkRepository: BenchmarkRepository
         private set
-
+lateinit var characterRepository: CharacterRepository
+    private set
     /**
      * True while any activity is in the started..stopped window, i.e. the
      * UI is visible to the user. Used to decide whether to play the
@@ -110,5 +112,6 @@ class App : Application() {
         systemPromptRepository = SystemPromptRepository(database.systemPromptDao())
         memoryRepository = MemoryRepository(database.memoryDao())
         benchmarkRepository = BenchmarkRepository(database.benchmarkDao())
+        characterRepository = CharacterRepository(database.characterDao())
     }
 }
