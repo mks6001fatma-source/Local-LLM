@@ -145,69 +145,6 @@ fun PermanentSessionList(
     onDeleteFolder: (String) -> Unit,
     onMoveSessionToFolder: (String, String?) -> Unit,
     onSettingsClicked: () -> Unit,
-    onCharactersClicked: () -> Unit,
-    currentFolderId: String? = null,
-    onEnterFolder: (String) -> Unit = {},
-    onExitFolder: () -> Unit = {},
-    width: Dp = 320.dp
-) {
-    // "Floating card" sidebar (Apple Maps / Liquid Glass style): the drawer
-    // sheet itself is transparent so the chat surface bleeds through around
-    // the card, and the actual sessions list sits inside an inset Surface
-    // with rounded corners and a small tonal step. The card is padded from
-    // every edge (status bar at top picked up by safeDrawing insets), so it
-    // visibly floats rather than meeting any window edge.
-    PermanentDrawerSheet(
-        modifier = Modifier.width(width),
-        drawerContainerColor = Color.Transparent,
-        drawerTonalElevation = 0.dp,
-    ) {
-        Surface(
-            modifier = Modifier
-                .fillMaxHeight()
-                // Only inset from the left edge — the status bar above and
-                // navigation bar below already provide vertical breathing
-                // room, and the chat pane handles the right side itself.
-                // Small 4dp top breathing room so the card doesn't kiss the
-                // status bar. The inner header spacer is dropped to 0 to
-                // compensate so "Conversations" / gear stay at the same
-                // absolute Y as the chat title / new-chat icon.
-                .padding(start = 12.dp, top = 4.dp),
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            tonalElevation = 2.dp,
-        ) {
-            SessionListContent(
-                sessions = sessions,
-                folders = folders,
-                currentSessionId = currentSessionId,
-                onSessionSelected = onSessionSelected,
-                onDeleteSession = onDeleteSession,
-                onRenameSession = onRenameSession,
-                onPinSession = onPinSession,
-                onCreateFolder = onCreateFolder,
-                onRenameFolder = onRenameFolder,
-                onDeleteFolder = onDeleteFolder,
-                onMoveSessionToFolder = onMoveSessionToFolder,
-                onSettingsClicked = onSettingsClicked,
-                onCharactersClicked = onCharactersClicked,
-                currentFolderId = currentFolderId,
-                onEnterFolder = onEnterFolder,
-                onExitFolder = onExitFolder,
-                // Tablet path runs alongside the compact (40dp) top bar, so
-                // the sidebar header shrinks to match — "Conversations" lines
-                // up with "Select Model" and the gear icon with the new-chat
-                // icon on the right.
-                compact = true,
-            )
-        }
-    }
-}
-
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-private fun SessionListContent(
     sessions: List<ChatSessionEntity>,
     folders: List<FolderEntity>,
     currentSessionId: String?,
