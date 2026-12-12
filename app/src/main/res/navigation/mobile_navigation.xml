@@ -18,7 +18,10 @@
             app:popExitAnim="@anim/slide_out_bottom" />
         <action
             android:id="@+id/action_home_to_models"
-            app:destination="@id/nav_models" />
+            app:destination="@id/nav_models" /> 
+        <action
+            android:id="@+id/action_home_to_characters"
+            app:destination="@id/nav_characters" />
     </fragment>
 
     <fragment
@@ -118,6 +121,10 @@
     <fragment
         android:id="@+id/nav_language"
         android:name="com.druk.lmplayground.settings.LanguageFragment"
-        android:label="@string/language" />
+        android:label="@string/language" /> 
+    <fragment
+        android:id="@+id/nav_characters"
+        android:name="com.druk.lmplayground.conversation.CharactersFragment"
+        android:label="Characters" />
 
 </navigation>
