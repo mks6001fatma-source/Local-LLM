@@ -1129,13 +1129,26 @@ class ConversationFragment : Fragment() {
                                     viewModel.moveSessionToFolder(sessionId, folderId)
                                 },
                                 onSettingsClicked = {
-                                    scope.launch {
-                                        drawerState.close()
-                                        if (findNavController().currentDestination?.id == R.id.nav_home) {
-                                            findNavController().navigate(R.id.action_home_to_settings)
-                                        }
-                                    }
-                                },
+    scope.launch {
+        drawerState.close()
+        if (findNavController().currentDestination?.id == R.id.nav_home) {
+            findNavController().navigate(R.id.action_home_to_settings)
+        }
+    }
+},
+onCharactersClicked = {
+    scope.launch {
+        drawerState.close()
+        if (findNavController().currentDestination?.id == R.id.nav_home) {
+            findNavController().navigate(R.id.action_home_to_characters)
+        }
+    }
+},
+                                onCharactersClicked = {
+    if (findNavController().currentDestination?.id == R.id.nav_home) {
+        findNavController().navigate(R.id.action_home_to_characters)
+    }
+},
                                 currentFolderId = currentFolderId,
                                 onEnterFolder = { folderId -> viewModel.enterFolder(folderId) },
                                 onExitFolder = { viewModel.exitFolder() },
