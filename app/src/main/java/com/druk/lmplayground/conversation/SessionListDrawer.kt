@@ -145,18 +145,6 @@ fun PermanentSessionList(
     onDeleteFolder: (String) -> Unit,
     onMoveSessionToFolder: (String, String?) -> Unit,
     onSettingsClicked: () -> Unit,
-    sessions: List<ChatSessionEntity>,
-    folders: List<FolderEntity>,
-    currentSessionId: String?,
-    onSessionSelected: (String) -> Unit,
-    onDeleteSession: (String) -> Unit,
-    onRenameSession: (String, String) -> Unit,
-    onPinSession: (String, Boolean) -> Unit,
-    onCreateFolder: (String) -> Unit,
-    onRenameFolder: (String, String) -> Unit,
-    onDeleteFolder: (String) -> Unit,
-    onMoveSessionToFolder: (String, String?) -> Unit,
-    onSettingsClicked: () -> Unit,
     onCharactersClicked: () -> Unit = {},
     // Folder navigation: the drawer shows the root (folders + unfiled chats) when
     // [currentFolderId] is null, or the contents of that folder otherwise. Tapping
