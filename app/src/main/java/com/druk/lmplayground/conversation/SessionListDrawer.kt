@@ -78,6 +78,7 @@ fun SessionListDrawer(
     onDeleteFolder: (String) -> Unit,
     onMoveSessionToFolder: (String, String?) -> Unit,
     onSettingsClicked: () -> Unit,
+    onCharactersClicked: () -> Unit,
     currentFolderId: String? = null,
     onEnterFolder: (String) -> Unit = {},
     onExitFolder: () -> Unit = {},
@@ -112,6 +113,7 @@ fun SessionListDrawer(
                     folders = folders,
                     currentSessionId = currentSessionId,
                     onSessionSelected = onSessionSelected,
+                    onCharactersClicked: () -> Unit,
                     onDeleteSession = onDeleteSession,
                     onRenameSession = onRenameSession,
                     onPinSession = onPinSession,
@@ -120,6 +122,7 @@ fun SessionListDrawer(
                     onDeleteFolder = onDeleteFolder,
                     onMoveSessionToFolder = onMoveSessionToFolder,
                     onSettingsClicked = onSettingsClicked,
+                    onCharactersClicked = onCharactersClicked,
                     currentFolderId = currentFolderId,
                     onEnterFolder = onEnterFolder,
                     onExitFolder = onExitFolder
@@ -188,6 +191,7 @@ fun PermanentSessionList(
                 onDeleteFolder = onDeleteFolder,
                 onMoveSessionToFolder = onMoveSessionToFolder,
                 onSettingsClicked = onSettingsClicked,
+                onCharactersClicked = onCharactersClicked,
                 currentFolderId = currentFolderId,
                 onEnterFolder = onEnterFolder,
                 onExitFolder = onExitFolder,
@@ -216,6 +220,7 @@ private fun SessionListContent(
     onDeleteFolder: (String) -> Unit,
     onMoveSessionToFolder: (String, String?) -> Unit,
     onSettingsClicked: () -> Unit,
+    onCharactersClicked: () -> Unit = {},
     // Folder navigation: the drawer shows the root (folders + unfiled chats) when
     // [currentFolderId] is null, or the contents of that folder otherwise. Tapping
     // a folder ENTERS it (onEnterFolder); the back arrow leaves it (onExitFolder).
@@ -331,7 +336,18 @@ private fun SessionListContent(
                 .weight(1f)
                 .imePadding()
         ) {
-            if (activeFolder != null) {
+    item(key = "characters") {
+        TextButton(
+            onClick = onCharactersClicked,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp)
+        ) {
+            Text("Characters")
+        }
+    }
+
+    if (activeFolder != null) {
                 // Inside a folder: only its chats. An empty folder shows a hint.
                 val folderSessions = grouped[activeFolder.id].orEmpty()
                 if (folderSessions.isEmpty()) {
